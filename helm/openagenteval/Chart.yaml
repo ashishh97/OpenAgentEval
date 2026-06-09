@@ -1,0 +1,14 @@
+apiVersion: v2
+name: openagenteval
+description: Open-source Agent & LLM Evaluation Framework
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: OpenAgentEval Contributors
+    url: https://github.com/openagenteval/openagenteval
+keywords:
+  - llm
+  - evaluation
+  - agents
+  - mlops

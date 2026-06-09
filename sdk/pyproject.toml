@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openagenteval"
+version = "0.1.0"
+description = "Python SDK for OpenAgentEval — the open-source agent evaluation framework"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+keywords = ["llm", "evaluation", "agents", "testing", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "rich>=13.9.4",
+    "typer>=0.15.0",
+]
+
+[project.scripts]
+oae = "openagenteval.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["openagenteval"]

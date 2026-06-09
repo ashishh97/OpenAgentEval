@@ -1,0 +1,57 @@
+replicaCount:
+  backend: 3
+  worker: 2
+  frontend: 2
+
+image:
+  backend:
+    repository: openagenteval/backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  frontend:
+    repository: openagenteval/frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+
+service:
+  backend:
+    port: 80
+    targetPort: 8000
+  frontend:
+    port: 80
+
+ingress:
+  enabled: true
+  host: eval.yourdomain.com
+  tls: true
+  clusterIssuer: letsencrypt-prod
+
+postgresql:
+  enabled: true
+  auth:
+    username: postgres
+    password: changeme
+    database: openagenteval
+
+redis:
+  enabled: true
+  auth:
+    enabled: false
+
+secrets:
+  secretKey: "change-me-in-production"
+
+resources:
+  backend:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { cpu: 1000m, memory: 1Gi }
+  worker:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { cpu: 2000m, memory: 4Gi }
+
+autoscaling:
+  enabled: true
+  backend:
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilization: 70
