@@ -8,7 +8,6 @@ import {
   Key,
   LogOut,
   MessageSquare,
-  Settings,
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";

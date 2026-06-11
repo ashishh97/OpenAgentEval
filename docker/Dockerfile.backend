@@ -16,14 +16,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ---- Builder stage ----
 FROM base AS builder
 
-COPY backend/pyproject.toml .
-RUN pip install hatchling && pip install -e ".[dev]" --no-deps || true
+# Install core deps — sentence-transformers with CPU-only torch to avoid CUDA bloat
 RUN pip install --no-cache-dir \
     fastapi uvicorn[standard] sqlalchemy alembic asyncpg psycopg2-binary \
     pydantic pydantic-settings celery redis httpx python-jose passlib \
     python-multipart openai anthropic google-generativeai \
-    sentence-transformers numpy scipy tiktoken websockets structlog \
+    numpy scipy tiktoken websockets structlog \
     prometheus-client tenacity python-dotenv aiofiles orjson rich
+
+# Install torch CPU-only first, then sentence-transformers (avoids pulling CUDA)
+RUN pip install --no-cache-dir \
+    torch --index-url https://download.pytorch.org/whl/cpu
+
+RUN pip install --no-cache-dir sentence-transformers
+
+RUN pip install --no-cache-dir email-validator
 
 # ---- Runtime stage ----
 FROM base AS runtime
@@ -35,7 +42,7 @@ COPY backend/ .
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=5 \
     CMD curl -f http://localhost:8000/health || exit 1
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]

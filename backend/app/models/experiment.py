@@ -16,7 +16,7 @@ class Experiment(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text)
     tags: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
-    metadata: Mapped[dict] = mapped_column(JSONB, default=dict)
+    extra_data: Mapped[dict] = mapped_column(JSONB, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
@@ -115,7 +115,7 @@ class MetricScore(Base):
     evaluator: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     score: Mapped[float] = mapped_column(Float, nullable=False)
     # For LLM-judge: reasoning, pass/fail, etc.
-    metadata: Mapped[dict] = mapped_column(JSONB, default=dict)
+    extra_data: Mapped[dict] = mapped_column(JSONB, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     result: Mapped["EvaluationResult"] = relationship("EvaluationResult", back_populates="scores")

@@ -16,7 +16,7 @@ from app.core.security import (
 )
 from app.db.engine import get_db
 from app.models.user import APIKey, User
-from app.schemas.user import APIKeyCreate, APIKeyCreated, APIKeyResponse, TokenResponse, UserCreate, UserResponse
+from app.schemas.user import APIKeyCreate, APIKeyCreated, APIKeyResponse, TokenResponse, UserCreate, UserLogin, UserResponse
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 bearer = HTTPBearer(auto_error=False)
@@ -80,7 +80,7 @@ async def register(payload: UserCreate, db: Annotated[AsyncSession, Depends(get_
 
 
 @router.post("/login", response_model=TokenResponse)
-async def login(payload: UserCreate, db: Annotated[AsyncSession, Depends(get_db)]) -> TokenResponse:
+async def login(payload: UserLogin, db: Annotated[AsyncSession, Depends(get_db)]) -> TokenResponse:
     user = (await db.scalars(select(User).where(User.email == payload.email))).first()
     if not user or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid credentials")

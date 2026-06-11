@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, BarChart3, Play, RefreshCw } from "lucide-react";
+import { ArrowLeft, BarChart3, Play } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { RadarChart, Radar, PolarGrid, PolarAngleAxis, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 import { experimentsApi } from "@/api/experiments";
 import { datasetsApi } from "@/api/datasets";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,6 @@ const runSchema = z.object({
 type RunForm = z.infer<typeof runSchema>;
 
 const PROVIDERS = ["openai", "anthropic", "gemini"];
-const EVALUATORS = ["exact_match", "semantic_similarity", "llm_judge", "hallucination", "toxicity"];
 
 function RunCard({ run, experimentId }: { run: EvaluationRun; experimentId: string }) {
   const [expanded, setExpanded] = useState(false);
@@ -123,8 +122,10 @@ export function ExperimentDetailPage() {
   const { data: runs = [] } = useQuery({
     queryKey: ["runs", id],
     queryFn: () => experimentsApi.listRuns(id!),
-    refetchInterval: (data) =>
-      (data ?? []).some((r) => r.status === "running" || r.status === "pending") ? 3000 : false,
+    refetchInterval: (query) => {
+      const runs = query.state.data ?? [];
+      return runs.some((r: EvaluationRun) => r.status === "running" || r.status === "pending") ? 3000 : false;
+    },
   });
   const { data: datasets = [] } = useQuery({ queryKey: ["datasets"], queryFn: () => datasetsApi.list() });
   const { data: versions = [] } = useQuery({
@@ -149,7 +150,7 @@ export function ExperimentDetailPage() {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["runs", id] }); setShowRunForm(false); },
   });
 
-  const { register, handleSubmit, formState: { errors } } = useForm<RunForm>({ resolver: zodResolver(runSchema) });
+  const { register, handleSubmit } = useForm<RunForm>({ resolver: zodResolver(runSchema) });
 
   if (isLoading) return <div className="text-center py-12 text-muted-foreground">Loading…</div>;
   if (!experiment) return <div className="text-center py-12 text-muted-foreground">Experiment not found</div>;

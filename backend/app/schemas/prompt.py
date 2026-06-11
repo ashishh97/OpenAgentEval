@@ -15,15 +15,14 @@ class PromptCreate(BaseModel):
     description: str | None = None
     tags: list[str] = Field(default_factory=list)
     is_public: bool = False
-    # Initial version
     messages: list[PromptMessage]
-    model_config_: dict[str, Any] = Field(default_factory=dict, alias="model_config")
+    prompt_config: dict[str, Any] = Field(default_factory=dict)
     commit_message: str | None = None
 
 
 class PromptVersionCreate(BaseModel):
     messages: list[PromptMessage]
-    model_config_: dict[str, Any] = Field(default_factory=dict, alias="model_config")
+    prompt_config: dict[str, Any] = Field(default_factory=dict)
     commit_message: str | None = None
 
 
@@ -47,7 +46,7 @@ class PromptVersionResponse(BaseModel):
     version: int
     messages: list[dict[str, Any]]
     variables: list[str]
-    model_config_: dict[str, Any]
+    prompt_config: dict[str, Any]
     commit_message: str | None
     created_at: datetime
 

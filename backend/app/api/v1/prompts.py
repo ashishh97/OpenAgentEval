@@ -47,7 +47,7 @@ async def create_prompt(payload: PromptCreate, current_user: CurrentUser, db: DB
         version=1,
         messages=messages_dicts,
         variables=_extract_variables(messages_dicts),
-        model_config=payload.model_config_,
+        prompt_config=payload.prompt_config,
         commit_message=payload.commit_message or "Initial version",
     )
     db.add(version)
@@ -99,7 +99,7 @@ async def create_version(
         version=new_version,
         messages=messages_dicts,
         variables=_extract_variables(messages_dicts),
-        model_config=payload.model_config_,
+        prompt_config=payload.prompt_config,
         commit_message=payload.commit_message,
     )
     db.add(version)
@@ -133,7 +133,7 @@ async def rollback(prompt_id: uuid.UUID, version: int, current_user: CurrentUser
         version=new_version,
         messages=target.messages,
         variables=target.variables,
-        model_config=target.model_config,
+        prompt_config=target.prompt_config,
         commit_message=f"Rollback to v{version}",
     )
     db.add(v)

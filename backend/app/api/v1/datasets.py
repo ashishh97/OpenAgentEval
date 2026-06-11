@@ -166,7 +166,7 @@ async def import_jsonl(
                 items.append(DatasetItemCreate(
                     input=obj.get("input", obj),
                     expected_output=obj.get("expected_output"),
-                    metadata=obj.get("metadata", {}),
+                    extra_data=obj.get("metadata", {}),
                 ))
             except json.JSONDecodeError:
                 continue
@@ -188,7 +188,7 @@ async def export_jsonl(dataset_id: uuid.UUID, version_id: uuid.UUID, current_use
             yield json.dumps({
                 "input": item.input,
                 "expected_output": item.expected_output,
-                "metadata": item.metadata,
+                "metadata": item.extra_data,
             }) + "\n"
 
     return StreamingResponse(

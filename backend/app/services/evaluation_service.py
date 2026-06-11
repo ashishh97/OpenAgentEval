@@ -164,7 +164,7 @@ class EvaluationService:
                         result_id=result.id,
                         evaluator=evaluator_name,
                         score=eval_result.score,
-                        metadata={
+                        extra_data={
                             "passed": eval_result.passed,
                             "reasoning": eval_result.reasoning,
                             **eval_result.metadata,

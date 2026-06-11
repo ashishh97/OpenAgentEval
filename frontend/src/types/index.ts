@@ -138,7 +138,7 @@ export interface PromptVersion {
   version: number;
   messages: Array<{ role: string; content: string }>;
   variables: string[];
-  model_config_: Record<string, unknown>;
+  prompt_config: Record<string, unknown>;
   commit_message: string | null;
   created_at: string;
 }

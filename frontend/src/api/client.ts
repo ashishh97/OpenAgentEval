@@ -1,4 +1,4 @@
-import axios, { type AxiosInstance, type AxiosRequestConfig } from "axios";
+import axios, { type AxiosInstance } from "axios";
 import { useAuthStore } from "@/store/auth";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "/api/v1";

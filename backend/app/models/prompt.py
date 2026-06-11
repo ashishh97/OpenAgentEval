@@ -40,7 +40,7 @@ class PromptVersion(Base):
     messages: Mapped[list] = mapped_column(JSONB, nullable=False)
     # Template variables extracted from messages
     variables: Mapped[list[str]] = mapped_column(JSONB, default=list)
-    model_config: Mapped[dict] = mapped_column(JSONB, default=dict)
+    prompt_config: Mapped[dict] = mapped_column(JSONB, default=dict)
     commit_message: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

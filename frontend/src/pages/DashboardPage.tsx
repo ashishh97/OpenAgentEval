@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, Database, FlaskConical, MessageSquare, TrendingUp, Zap } from "lucide-react";
+import { Database, FlaskConical, MessageSquare, TrendingUp, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { experimentsApi } from "@/api/experiments";
 import { datasetsApi } from "@/api/datasets";
-import { formatDate, formatCost, statusColor } from "@/lib/utils";
+import { formatDate, formatCost } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth";
 
 function StatCard({ label, value, icon: Icon, href }: {
@@ -24,10 +24,6 @@ export function DashboardPage() {
   const { user } = useAuthStore();
   const { data: experiments = [] } = useQuery({ queryKey: ["experiments"], queryFn: experimentsApi.list });
   const { data: datasets = [] } = useQuery({ queryKey: ["datasets"], queryFn: () => datasetsApi.list() });
-
-  const recentRuns = experiments
-    .flatMap((e) => [] as { experiment: string; id: string; name: string; status: string; created_at: string; total_cost_usd: number; aggregate_scores: Record<string, number> }[])
-    .slice(0, 5);
 
   const totalCost = 0;
   const totalRuns = experiments.reduce((sum, e) => sum + (e.run_count || 0), 0);

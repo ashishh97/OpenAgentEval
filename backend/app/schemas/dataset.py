@@ -9,7 +9,7 @@ class DatasetCreate(BaseModel):
     name: str = Field(min_length=1, max_length=255)
     description: str | None = None
     tags: list[str] = Field(default_factory=list)
-    metadata: dict[str, Any] = Field(default_factory=dict)
+    extra_data: dict[str, Any] = Field(default_factory=dict)
     is_public: bool = False
 
 
@@ -17,7 +17,7 @@ class DatasetUpdate(BaseModel):
     name: str | None = Field(default=None, max_length=255)
     description: str | None = None
     tags: list[str] | None = None
-    metadata: dict[str, Any] | None = None
+    extra_data: dict[str, Any] | None = None
     is_public: bool | None = None
 
 
@@ -27,7 +27,7 @@ class DatasetResponse(BaseModel):
     name: str
     description: str | None
     tags: list[str]
-    metadata: dict[str, Any]
+    extra_data: dict[str, Any]
     is_public: bool
     created_at: datetime
     updated_at: datetime
@@ -51,7 +51,7 @@ class DatasetVersionResponse(BaseModel):
 class DatasetItemCreate(BaseModel):
     input: dict[str, Any]
     expected_output: dict[str, Any] | None = None
-    metadata: dict[str, Any] = Field(default_factory=dict)
+    extra_data: dict[str, Any] = Field(default_factory=dict)
 
 
 class DatasetItemResponse(BaseModel):
@@ -60,7 +60,7 @@ class DatasetItemResponse(BaseModel):
     index: int
     input: dict[str, Any]
     expected_output: dict[str, Any] | None
-    metadata: dict[str, Any]
+    extra_data: dict[str, Any]
     created_at: datetime
 
     model_config = {"from_attributes": True}
